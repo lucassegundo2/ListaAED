@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+void mostrar(int v[], int n){
+    int i;
+
+    for(i=0; i<n; i++){
+        printf("%d ", v[i]);
+    }
+    printf("\n");
+}
+
+void insertionSort(int v[], int n){
+    int i, j, atual;
+
+    for(i=1; i<n; i++){
+        atual=v[i];
+        j=i-1;
+        while(j>=0 && v[j]>atual){
+            v[j+1]=v[j];
+            j--;
+        }
+        v[j+1]=atual;
+    }
+}
+
+int main(){
+    int v[10] = {22, 11, 99, 88, 9, 7, 42, 65, 33, 10};
+    int n=10;
+    insertionSort(v, n);
+    mostrar(v, n);
+    return 0;
+}

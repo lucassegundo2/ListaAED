@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+void mostrar(int v[], int n){
+    int i;
+
+    for(i=0; i<n; i++){
+        printf("%d ", v[i]);
+    }
+    printf("\n");
+}
+
+void bubbleSort(int v[], int n){
+    int i, j, aux;
+
+    for(i=0; i<n-1; i++){
+        for(j=0; j<n-1-i; j++){
+            if(v[j]>v[j+1]){
+                aux=v[j];
+                v[j]=v[j+1];
+                v[j+1]=aux;
+            }
+        }
+    }
+}
+
+int main(){
+    int v[10] = {9, 7, 5, 3, 1, 2, 4, 6, 8, 0};
+    int n=10;
+    bubbleSort(v, n);
+    mostrar(v, n);
+    return 0;
+}
